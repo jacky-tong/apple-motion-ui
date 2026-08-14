@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple Motion UI"
+  short_description: "用 Apple Keynote 风格制作大字、大图和强叙事动画 UI"
+  default_prompt: "Use $build-apple-motion-ui to create a polished Apple Keynote-style animated interface."

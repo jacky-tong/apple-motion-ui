@@ -1,0 +1,63 @@
+:root {
+  --ui-bg: #FAFAF7;
+  --ui-bg-soft: #F5F3EE;
+  --ui-surface: rgba(255, 255, 255, .78);
+  --ui-ink: #202226;
+  --ui-muted: #727277;
+  --ui-accent: #637E90;
+  --ui-accent-soft: #89A8B5;
+  --ui-warm: #B09A73;
+  --ui-line: rgba(32, 34, 38, .11);
+  --ui-shadow: 0 24px 70px rgba(32, 34, 38, .10);
+  --ui-ease: cubic-bezier(.2, .72, .2, 1);
+  --ui-display: "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --ui-text: "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.apple-motion-stage {
+  background:
+    radial-gradient(circle at 86% 10%, rgba(137, 168, 181, .12), transparent 30%),
+    linear-gradient(145deg, #FFFFFF 0%, var(--ui-bg) 66%, var(--ui-bg-soft) 100%);
+  color: var(--ui-ink);
+  font-family: var(--ui-text);
+}
+
+.apple-motion-surface {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  border-radius: 18px;
+  box-shadow: var(--ui-shadow);
+  backdrop-filter: blur(18px) saturate(1.06);
+}
+
+.apple-motion-title {
+  font-family: var(--ui-display);
+  font-weight: 680;
+  letter-spacing: -.045em;
+  line-height: 1.03;
+}
+
+.apple-motion-enter {
+  animation: apple-motion-enter .72s var(--ui-ease) both;
+}
+
+.apple-motion-reveal {
+  animation: apple-motion-reveal .68s var(--ui-ease) both;
+}
+
+@keyframes apple-motion-enter {
+  from { opacity: 0; filter: blur(8px); transform: translateY(12px) scale(.996); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+
+@keyframes apple-motion-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
